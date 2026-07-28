@@ -1,0 +1,108 @@
+import copy
+
+panel_states = {}
+
+
+def get_state(user_id):
+
+    return copy.deepcopy(
+        panel_states.get(
+            user_id,
+            {
+                "page": "main",
+                "history": [],
+                "data": {}
+            }
+        )
+    )
+
+
+def set_state(user_id, page, data=None):
+
+    current = get_state(user_id)
+
+    old_page = current.get(
+        "page",
+        "main"
+    )
+
+    old_data = current.get(
+        "data",
+        {}
+    )
+
+    history = current.get(
+        "history",
+        []
+    )
+
+    new_data = {
+        **old_data,
+        **(data or {})
+    }
+
+
+    # فقط تغییر صفحه واقعی History بسازد
+    if old_page != page:
+
+        history.append(
+            {
+                "page": old_page,
+                "data": copy.deepcopy(old_data)
+            }
+        )
+
+
+    panel_states[user_id] = {
+        "page": page,
+        "history": history,
+        "data": new_data
+    }
+
+
+
+def back_state(user_id):
+
+    current = get_state(
+        user_id
+    )
+
+    history = current.get(
+        "history",
+        []
+    )
+
+    if not history:
+
+        return {
+            "page": "main",
+            "data": {}
+        }
+
+
+    previous = history.pop()
+
+
+    panel_states[user_id] = {
+        "page": previous.get(
+            "page",
+            "main"
+        ),
+        "history": history,
+        "data": previous.get(
+            "data",
+            {}
+        )
+    }
+
+
+    return previous
+
+
+
+def clear_state(user_id):
+
+    panel_states.pop(
+        user_id,
+        None
+    )

@@ -1,0 +1,365 @@
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    background:#0f172a;
+
+    color:#e2e8f0;
+
+    font-family:
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+
+}
+
+
+.layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+
+
+/* Sidebar */
+
+.sidebar{
+
+    width:260px;
+
+    background:#020617;
+
+    padding:25px;
+
+    border-left:
+    1px solid #1e293b;
+
+    position:fixed;
+
+    right:0;
+
+    top:0;
+
+    bottom:0;
+
+}
+
+
+
+.sidebar h2{
+
+    color:#38bdf8;
+
+    margin-bottom:35px;
+
+    font-size:22px;
+
+}
+
+
+
+.sidebar a{
+
+    display:block;
+
+    color:#cbd5e1;
+
+    text-decoration:none;
+
+    padding:14px;
+
+    margin-bottom:10px;
+
+    border-radius:12px;
+
+    transition:.2s;
+
+}
+
+
+
+.sidebar a:hover{
+
+    background:#1e293b;
+
+    color:white;
+
+}
+
+
+
+/* Main */
+
+.content{
+
+    margin-right:260px;
+
+    width:100%;
+
+    padding:30px;
+
+}
+
+
+
+h1{
+
+    color:white;
+
+    font-size:30px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+/* Cards */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+
+
+.card{
+
+    background:
+    linear-gradient(
+        145deg,
+        #1e293b,
+        #0f172a
+    );
+
+    border:
+
+    1px solid #334155;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    box-shadow:
+    0 15px 40px
+    rgba(0,0,0,.25);
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+
+
+/* Titles */
+
+h3{
+
+    color:#38bdf8;
+
+    margin-top:0;
+
+}
+
+
+
+/* Numbers */
+
+.number{
+
+    font-size:45px;
+
+    font-weight:900;
+
+    color:#22d3ee;
+
+    text-align:center;
+
+}
+
+
+
+.green{
+
+    color:#22c55e;
+
+    font-weight:bold;
+
+}
+
+
+
+.red{
+
+    color:#ef4444;
+
+    font-weight:bold;
+
+}
+
+
+
+/* Buttons */
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+
+
+.buttons a{
+
+    flex:1;
+
+    text-align:center;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+
+
+.buttons a:hover{
+
+    background:#0891b2;
+
+}
+
+
+
+/* Tables */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+}
+
+
+
+th{
+
+    background:#1e293b;
+
+    color:#38bdf8;
+
+    padding:14px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:
+
+    1px solid #334155;
+
+}
+
+
+
+tr:hover{
+
+    background:#1e293b;
+
+}
+
+
+
+/* Logs */
+
+pre{
+
+    background:#020617;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    color:#4ade80;
+
+    overflow:auto;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:800px){
+
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+
+
+.layout{
+
+    display:block;
+
+}
+
+
+
+.content{
+
+    margin-right:0;
+
+    padding:15px;
+
+}
+
+
+}

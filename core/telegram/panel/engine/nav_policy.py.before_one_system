@@ -1,0 +1,38 @@
+# States that should be skipped when going back.
+# These are input prompts / transient interaction states, not stable pages.
+BACK_SKIP_STATES = {
+    # routes
+    "route_edit_select",
+    "route_name",
+    "route_source",
+    "route_destination",
+    "route_delete_confirm",
+    "route_mode_select",
+    "route_add_source",
+    "route_remove_source",
+    "route_add_destination",
+    "route_remove_destination",
+    "route_sync_limit",
+
+    # sources
+    "source_add",
+    "source_delete",
+
+    # destinations
+    "destination_add",
+    "destination_delete",
+
+    # settings
+    "setting_add_key",
+    "setting_add_value",
+    "setting_delete_key",
+    "setting_list",
+    "panel_delete_delay",
+
+    # admins
+    "admin_add",
+    "admin_delete",
+
+    # system
+    "system_mode",
+}

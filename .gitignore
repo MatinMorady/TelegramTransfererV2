@@ -1,0 +1,32 @@
+# Secrets
+config/config.py
+.env
+
+# Telegram sessions
+*.session
+*.session-journal
+
+# Databases
+data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+
+# Temporary files
+*.bak
+
+# Images
+*.jpg
+*.jpeg
+*.png
+
+# Project reports and backups
+project_info.txt
+project_files.txt
+*.tar.gz
+backup_*/
+*.backup

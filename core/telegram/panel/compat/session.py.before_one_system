@@ -1,0 +1,117 @@
+from core.telegram.panel.engine import state
+
+
+
+def set_panel_session(
+    user_id,
+    data
+):
+
+    old = state.get_state(
+        user_id
+    )
+
+
+    menu = data.get(
+        "menu",
+        old.get(
+            "page",
+            "main"
+        )
+    )
+
+
+    internal_state = data.get(
+        "state",
+        menu
+    )
+
+
+    clean_data = {
+        **old.get(
+            "data",
+            {}
+        ),
+        **data
+    }
+
+
+    clean_data.pop(
+        "menu",
+        None
+    )
+
+
+    clean_data["state"] = internal_state
+
+
+    state.set_state(
+        user_id,
+        menu,
+        clean_data
+    )
+
+
+
+def get_panel_session(
+    user_id
+):
+
+    current = state.get_state(
+        user_id
+    )
+
+
+    result = {
+        "menu": current.get(
+            "page",
+            "main"
+        ),
+
+        "state": current.get(
+            "state",
+            "main"
+        )
+    }
+
+
+    result.update(
+        current.get(
+            "data",
+            {}
+        )
+    )
+
+
+    result["menu"] = current.get(
+        "page",
+        "main"
+    )
+
+    result["state"] = current.get(
+        "state",
+        "main"
+    )
+
+
+    return result
+
+
+
+def back_panel_session(
+    user_id
+):
+
+    return state.back_state(
+        user_id
+    )
+
+
+
+def clear_panel_session(
+    user_id
+):
+
+    state.clear_state(
+        user_id
+    )

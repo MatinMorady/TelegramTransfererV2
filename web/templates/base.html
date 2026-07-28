@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}TelegramTransferer{% endblock %}</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+
+<div class="layout">
+
+
+<aside class="sidebar">
+
+<h2>🤖 TelegramTransferer</h2>
+
+
+<a href="/">🏠 Dashboard</a>
+
+<a href="/statistics">📊 Statistics</a>
+
+<a href="/sources">📂 Sources</a>
+
+<a href="/destinations">📥 Destinations</a>
+
+<a href="/routes">🔀 Routes</a>
+
+<a href="/settings">⚙️ Settings</a>
+
+<a href="/logs">📜 Logs</a>
+
+
+</aside>
+
+
+
+<main class="content">
+
+{% block content %}
+
+{% endblock %}
+
+</main>
+
+
+</div>
+
+
+</body>
+
+</html>

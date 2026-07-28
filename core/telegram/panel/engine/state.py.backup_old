@@ -1,0 +1,109 @@
+import copy
+from time import time
+
+from core.telegram.panel.engine.nav_policy import (
+    BACK_SKIP_STATES,
+    STABLE_STATES
+)
+
+
+panel_states = {}
+
+
+def _default_state():
+    return {
+        "page": "main",
+        "state": "main",
+        "data": {},
+        "meta": {},
+        "history": [],
+    }
+
+
+def _is_transient(state_name):
+    return state_name in BACK_SKIP_STATES
+
+
+def _snapshot(page, state_name, data):
+    return {
+        "page": page,
+        "state": state_name,
+        "data": copy.deepcopy(data),
+        "time": time(),
+    }
+
+
+def get_state(user_id):
+    return copy.deepcopy(
+        panel_states.get(
+            user_id,
+            _default_state()
+        )
+    )
+
+
+def set_state(
+    user_id,
+    page,
+    data=None,
+    meta=None,
+    push_history=True
+):
+    current = get_state(user_id)
+
+    new_data = {
+        **current.get("data", {}),
+        **(data or {})
+    }
+
+    new_meta = {
+        **current.get("meta", {}),
+        **(meta or {})
+    }
+
+    new_meta["previous"] = {
+        "page": current.get("page", "main"),
+        "state": current.get("state", "main"),
+        "data": current.get("data", {})
+    }
+
+    panel_states[user_id] = {
+        "page": page,
+        "state": new_data.get("state", page),
+        "data": new_data,
+        "meta": new_meta,
+        "history": [],
+    }
+
+
+def back_state(user_id):
+    current = get_state(user_id)
+
+    previous = current.get(
+        "meta",
+        {}
+    ).get(
+        "previous"
+    )
+
+    if previous:
+        panel_states[user_id] = {
+            "page": previous.get("page", "main"),
+            "state": previous.get("state", "main"),
+            "data": previous.get("data", {}),
+            "meta": {},
+            "history": [],
+        }
+
+        return previous
+
+    panel_states[user_id] = _default_state()
+    return _default_state()
+
+
+
+def clear_state(user_id):
+    panel_states.pop(
+        user_id,
+        None
+    )

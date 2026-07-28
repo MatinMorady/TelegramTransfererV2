@@ -1,0 +1,43 @@
+from core.telegram.panel.compat.session import (
+    get_panel_session,
+    set_panel_session,
+)
+
+async def panel_send(event, text):
+    session = get_panel_session(event.sender_id)
+
+    msg_id = None
+    if session:
+        msg_id = session.get("panel_message_id")
+
+    if msg_id:
+        try:
+            await event.client.edit_message(
+                event.chat_id,
+                msg_id,
+                text
+            )
+            if session is not None:
+                session["panel_message_id"] = msg_id
+                set_panel_session(
+                    event.sender_id,
+                    session
+                )
+
+            return msg_id
+        except Exception as e:
+            if "Content of the message was not modified" in str(e):
+                return msg_id
+
+            pass
+
+    msg = await event.reply(text)
+
+    if session is not None:
+        session["panel_message_id"] = msg.id
+        set_panel_session(
+            event.sender_id,
+            session
+        )
+
+    return msg.id

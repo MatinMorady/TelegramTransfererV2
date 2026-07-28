@@ -1,0 +1,135 @@
+import copy
+from time import time
+
+from core.telegram.panel.engine.nav_policy import (
+    BACK_SKIP_STATES,
+    STABLE_STATES
+)
+
+
+panel_states = {}
+
+
+def _default_state():
+    return {
+        "page": "main",
+        "state": "main",
+        "data": {},
+        "meta": {},
+        "history": [],
+    }
+
+
+def _is_transient(state_name):
+    return state_name in BACK_SKIP_STATES
+
+
+def _snapshot(page, state_name, data):
+    return {
+        "page": page,
+        "state": state_name,
+        "data": copy.deepcopy(data),
+        "time": time(),
+    }
+
+
+def get_state(user_id):
+    return copy.deepcopy(
+        panel_states.get(
+            user_id,
+            _default_state()
+        )
+    )
+
+
+def set_state(
+    user_id,
+    page,
+    data=None,
+    meta=None,
+    push_history=True
+):
+    current = get_state(user_id)
+
+    old_page = current.get("page", "main")
+    old_state = current.get("state", "main")
+    old_data = current.get("data", {})
+    old_meta = current.get("meta", {})
+
+    new_data = {
+        **old_data,
+        **(data or {})
+    }
+
+    new_meta = {
+        **old_meta,
+        **(meta or {})
+    }
+
+    new_state = new_data.get("state", page)
+
+    history = current.get("history", [])
+
+    old_transient = _is_transient(old_state)
+
+    changed = (
+        old_page != page
+        or old_state != new_state
+    )
+
+    # Push only stable pages to history.
+    # Leaving a stable page for a transient prompt should still preserve
+    # the stable page as a Back target.
+    if (
+        push_history
+        and (not old_transient)
+        and old_state in STABLE_STATES
+        and changed
+    ): 
+        history.append(
+            _snapshot(
+                old_page,
+                old_state,
+                old_data
+            )
+        )
+
+    panel_states[user_id] = {
+        "page": page,
+        "state": new_state,
+        "data": new_data,
+        "meta": new_meta,
+        "history": history,
+    }
+
+
+def back_state(user_id):
+    current = get_state(user_id)
+
+    history = current.get("history", [])
+
+    while history:
+        previous = history.pop()
+
+        if _is_transient(previous.get("state", "main")):
+            continue
+
+        panel_states[user_id] = {
+            "page": previous.get("page", "main"),
+            "state": previous.get("state", "main"),
+            "data": previous.get("data", {}),
+            "meta": current.get("meta", {}),
+            "history": history,
+        }
+
+        return previous
+
+    panel_states[user_id] = _default_state()
+    return _default_state()
+
+
+def clear_state(user_id):
+    panel_states.pop(
+        user_id,
+        None
+    )

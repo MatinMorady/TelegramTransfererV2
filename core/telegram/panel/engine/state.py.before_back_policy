@@ -1,0 +1,168 @@
+import copy
+from time import time
+
+
+panel_states = {}
+
+
+def _default_state():
+
+    return {
+        "page": "main",
+        "state": "main",
+        "data": {},
+        "history": []
+    }
+
+
+
+def get_state(user_id):
+
+    return copy.deepcopy(
+        panel_states.get(
+            user_id,
+            _default_state()
+        )
+    )
+
+
+
+def set_state(
+    user_id,
+    page,
+    data=None,
+    push_history=True
+):
+
+    current = get_state(
+        user_id
+    )
+
+    old_page = current.get(
+        "page",
+        "main"
+    )
+
+    old_state = current.get(
+        "state",
+        "main"
+    )
+
+    old_data = current.get(
+        "data",
+        {}
+    )
+
+
+    new_data = {
+        **old_data,
+        **(data or {})
+    }
+
+
+    new_state = new_data.get(
+        "state",
+        page
+    )
+
+
+    history = current.get(
+        "history",
+        []
+    )
+
+
+    if (
+        push_history
+        and
+        (
+            old_page != page
+            or old_state != new_state
+        )
+    ):
+
+        history.append(
+            {
+                "page": old_page,
+                "state": old_state,
+                "data": copy.deepcopy(old_data),
+                "time": time()
+            }
+        )
+
+
+    panel_states[user_id] = {
+
+        "page": page,
+
+        "state": new_state,
+
+        "data": new_data,
+
+        "history": history
+    }
+
+
+
+def back_state(user_id):
+
+    current = get_state(
+        user_id
+    )
+
+    history = current.get(
+        "history",
+        []
+    )
+
+
+    while history:
+
+        previous = history.pop()
+
+
+        if (
+            previous.get("page")
+            != current.get("page")
+            or
+            previous.get("state")
+            != current.get("state")
+        ):
+
+            panel_states[user_id] = {
+
+                "page": previous.get(
+                    "page",
+                    "main"
+                ),
+
+                "state": previous.get(
+                    "state",
+                    "main"
+                ),
+
+                "data": previous.get(
+                    "data",
+                    {}
+                ),
+
+                "history": history
+            }
+
+
+            return previous
+
+
+
+    panel_states[user_id] = _default_state()
+
+    return _default_state()
+
+
+
+def clear_state(user_id):
+
+    panel_states.pop(
+        user_id,
+        None
+    )
