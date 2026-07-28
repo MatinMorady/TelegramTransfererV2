@@ -30,3 +30,5 @@ project_files.txt
 *.tar.gz
 backup_*/
 *.backup
+*.backup*
+*backup*
