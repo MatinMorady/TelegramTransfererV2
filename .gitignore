@@ -32,3 +32,4 @@ backup_*/
 *.backup
 *.backup*
 *backup*
+*.session
