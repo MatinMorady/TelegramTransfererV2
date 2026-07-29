@@ -33,3 +33,7 @@ backup_*/
 *.backup*
 *backup*
 *.session
+data/*.db
+logs/*.log
+__pycache__/
+*.pyc
